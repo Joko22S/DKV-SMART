@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>DKV Smart App - Hildan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Poppins;
+background:#0f2a44;
+color:white;
+}
+
+header{
+background:#123b63;
+padding:18px;
+text-align:center;
+font-size:22px;
+font-weight:bold;
+}
+
+.container{
+padding:15px;
+padding-bottom:80px;
+}
+
+.card{
+background:#184a78;
+padding:18px;
+border-radius:14px;
+margin-bottom:15px;
+box-shadow:0 4px 10px rgba(0,0,0,.3);
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#3fa9ff;
+color:white;
+font-size:15px;
+cursor:pointer;
+}
+
+nav{
+position:fixed;
+bottom:0;
+width:100%;
+background:#0b2136;
+display:flex;
+justify-content:space-around;
+padding:10px;
+}
+
+nav div{
+text-align:center;
+font-size:13px;
+cursor:pointer;
+}
+
+.palette{
+display:flex;
+gap:5px;
+margin-top:10px;
+}
+
+.color{
+flex:1;
+height:50px;
+border-radius:6px;
+display:flex;
+align-items:end;
+justify-content:center;
+font-size:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>📘 DKV Smart App — Hildan</header>
+
+<div class="container" id="content"></div>
+
+<nav>
+<div onclick="home()">🏠<br>Home</div>
+<div onclick="dkv()">🎨<br>DKV</div>
+<div onclick="photo()">📸<br>Photo</div>
+<div onclick="quiz()">🧠<br>Quiz</div>
+<div onclick="colorAI()">🎯<br>Color</div>
+</nav>
+
+<audio id="click">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3">
+</audio>
+
+<script>
+
+const content=document.getElementById("content");
+const click=document.getElementById("click");
+
+function sound(){
+click.currentTime=0;
+click.play();
+}
+
+/* ================= HOME ================= */
+
+function home(){
+sound();
+content.innerHTML=`
+<div class="card">
+<h3>Selamat Datang 👋</h3>
+<p>Aplikasi belajar DKV & Photography karya Hildan.
+Aplikasi ini membantu memahami desain visual, warna, fotografi,
+dan latihan soal interaktif.</p>
+</div>
+
+<div class="card">
+<h3>Apa itu DKV?</h3>
+<p>Desain Komunikasi Visual adalah ilmu yang mempelajari bagaimana menyampaikan pesan melalui elemen visual seperti gambar, warna, tipografi, dan layout agar informasi mudah dipahami audiens.</p>
+</div>
+
+<div class="card">
+<h3>Apa itu Photography?</h3>
+<p>Photography adalah seni menangkap cahaya menggunakan kamera untuk menghasilkan gambar yang memiliki nilai cerita, estetika, dan komunikasi visual.</p>
+</div>
+`;
+}
+
+/* ================= DKV MATERIAL ================= */
+
+const dkvMateri=[
+["Prinsip Desain","Prinsip desain merupakan pedoman utama dalam menyusun elemen visual agar terlihat harmonis dan komunikatif. Prinsip ini membantu desain menjadi lebih terstruktur dan mudah dipahami."],
+["Balance","Keseimbangan menjaga distribusi visual agar desain tidak terasa berat di satu sisi."],
+["Kontras","Kontras membantu menonjolkan elemen penting melalui perbedaan warna, ukuran, atau bentuk."],
+["Hierarchy","Hierarki visual mengatur urutan informasi berdasarkan tingkat kepentingannya."],
+["Tipografi","Tipografi adalah seni mengatur huruf agar pesan mudah dibaca dan memiliki karakter visual."],
+["Layout","Layout adalah tata letak elemen visual untuk menciptakan alur baca yang nyaman."],
+["Warna","Warna mempengaruhi emosi dan persepsi audiens terhadap desain."],
+["Branding","Branding membangun identitas visual yang konsisten."],
+["Logo","Logo adalah simbol identitas utama suatu brand."],
+["Grid System","Grid membantu menjaga konsistensi tata letak desain."],
+["White Space","Ruang kosong membuat desain lebih fokus dan elegan."],
+["Komposisi","Komposisi mengatur posisi objek agar visual seimbang."],
+["Visual Communication","Komunikasi visual menyampaikan pesan tanpa banyak teks."],
+["UI Design","UI fokus pada tampilan antarmuka aplikasi."],
+["UX Design","UX memastikan pengalaman pengguna nyaman."],
+["Color Harmony","Keselarasan warna menciptakan desain enak dilihat."],
+["Moodboard","Moodboard membantu menentukan konsep visual."],
+["Typography Pairing","Kombinasi font agar desain harmonis."],
+["Poster Design","Poster menyampaikan pesan cepat secara visual."],
+["Digital Branding","Branding digital digunakan pada media online."]
+];
+
+function dkv(){
+sound();
+let html="";
+dkvMateri.forEach(m=>{
+html+=`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div>`;
+});
+content.innerHTML=html;
+}
+
+/* ================= PHOTOGRAPHY ================= */
+
+const photoMateri=[
+["Photography","Seni menangkap cahaya untuk menciptakan gambar bermakna."],
+["Exposure","Jumlah cahaya yang masuk ke kamera."],
+["ISO","Sensitivitas sensor terhadap cahaya."],
+["Shutter Speed","Kecepatan kamera menangkap gambar."],
+["Aperture","Bukaan lensa yang mengatur cahaya."],
+["Rule of Thirds","Teknik komposisi membagi frame menjadi 9 bagian."],
+["Portrait Shot","Fokus pada ekspresi manusia."],
+["Landscape Shot","Menampilkan pemandangan luas."],
+["Close Up","Menampilkan detail objek."],
+["Low Angle","Sudut pengambilan dari bawah."],
+["High Angle","Sudut pengambilan dari atas."],
+["Lighting","Pencahayaan menentukan mood foto."],
+["Natural Light","Cahaya alami matahari."],
+["Artificial Light","Cahaya buatan lampu."],
+["Depth of Field","Area fokus tajam pada foto."],
+["Framing","Menggunakan objek sebagai bingkai."],
+["Leading Line","Garis yang mengarahkan mata."],
+["Texture","Menonjolkan permukaan objek."],
+["Symmetry","Komposisi simetris."],
+["Storytelling","Foto yang memiliki cerita."]
+];
+
+function photo(){
+sound();
+let html="";
+photoMateri.forEach(m=>{
+html+=`<div class="card"><h3>${m[0]}</h3><p>${m[1]}</p></div>`;
+});
+content.innerHTML=html;
+}
+
+/* ================= QUIZ ================= */
+
+const soal=[
+["DKV adalah?",["Desain Visual","Desain Komunikasi Visual","Editing Foto"],1],
+["Rule of thirds digunakan untuk?",["Komposisi","Warna","Font"],0],
+["ISO berkaitan dengan?",["Cahaya","Suara","Zoom"],0],
+["Logo termasuk?",["Brand Identity","Camera","Filter"],0],
+["Kontras berarti?",["Perbedaan visual","Kesamaan","Blur"],0],
+["UI fokus pada?",["Tampilan","Hardware","Sensor"],0],
+["UX fokus pada?",["Pengalaman pengguna","Warna","Resolusi"],0],
+["Landscape berarti?",["Pemandangan","Portrait","Macro"],0],
+["Tipografi adalah?",["Seni huruf","Editing","Lighting"],0],
+["Branding bertujuan?",["Identitas brand","Zoom","Crop"],0]
+];
+
+let nomor=0;
+let skor=0;
+
+function quiz(){
+sound();
+nomor=0;
+skor=0;
+showSoal();
+}
+
+function showSoal(){
+let s=soal[nomor];
+
+let opsi="";
+s[1].forEach((o,i)=>{
+opsi+=`<button onclick="jawab(${i})">${o}</button>`;
+});
+
+content.innerHTML=`
+<div class="card">
+<h3>${s[0]}</h3>
+${opsi}
+</div>`;
+}
+
+function jawab(i){
+if(i===soal[nomor][2]) skor++;
+nomor++;
+if(nomor<soal.length) showSoal();
+else{
+content.innerHTML=`
+<div class="card">
+<h2>Skor Kamu: ${skor}/10</h2>
+<button onclick="quiz()">Ulangi</button>
+</div>`;
+}
+}
+
+/* ================= COLOR AI ================= */
+
+function randomColor(){
+return "#"+Math.floor(Math.random()*16777215).toString(16);
+}
+
+function colorAI(){
+sound();
+
+let html=`<div class="card">
+<h3>AI Color Suggestion</h3>
+<button onclick="colorAI()">Random Color</button>
+<div class="palette">`;
+
+for(let i=0;i<5;i++){
+let c=randomColor();
+html+=`<div class="color" style="background:${c}">${c}</div>`;
+}
+
+html+=`</div></div>`;
+
+content.innerHTML=html;
+}
+
+home();
+
+</script>
+
+</body>
+</html>
